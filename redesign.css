@@ -245,7 +245,7 @@ body,.redesign,.redesign .rd-section:not(.rd-soft):not(.rd-form-section){backgro
 }
 .rd-collection-steps {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-columns: repeat(var(--steps),minmax(0,1fr));
   gap: 32px;
 }
 .rd-collection-steps li {
@@ -261,7 +261,7 @@ body,.redesign,.redesign .rd-section:not(.rd-soft):not(.rd-form-section){backgro
   border-radius: 30px;
   padding: 0 18px;
 }
-.rd-collection-steps .rd-collection-art {
+.rd-collection-steps :is(.rd-collection-art, .rd-service-art) {
   width: min(100%, 190px);
   margin-block: 12px;
 }
@@ -291,9 +291,11 @@ body,.redesign,.redesign .rd-section:not(.rd-soft):not(.rd-form-section){backgro
 }
 @media (max-width: 760px) {
   .rd-materials { --columns: 3; }
+}
+@media (max-width: 1000px) {
   .rd-collection-steps { grid-template-columns: 1fr; }
   .rd-collection-steps li { padding: 20px 24px 24px; }
-  .rd-collection-steps .rd-collection-art { width: 148px; }
+  .rd-collection-steps :is(.rd-collection-art, .rd-service-art) { width: 148px; }
   .rd-collection-steps li:not(:last-child)::after {
     left: 50%;
     top: calc(100% + 9px);
@@ -304,4 +306,93 @@ body,.redesign,.redesign .rd-section:not(.rd-soft):not(.rd-form-section){backgro
   .rd-materials { --columns: 2; --gap: 10px; }
   .rd-collection-art { width: min(100%, 106px); }
   .rd-materials li { font-size: clamp(12px, 3.6vw, 15px); }
+}
+
+/* Service area and illustrated service cards */
+.redesign #service-area strong {
+  display: block;
+  float: none;
+  margin: 0 0 12px;
+  font-size: clamp(18px, 1.52vw, 22px);
+  color: var(--brand);
+}
+.redesign #service-area img {
+  float: none;
+  width: min(100%, 355px);
+  max-height: none;
+  height: auto;
+  border-radius: 14px;
+}
+.rd-service-art {
+  display: block;
+  background: url('/assets/service-guide.png') no-repeat;
+  background-size: 400% 500%;
+  aspect-ratio: 1;
+  width: min(100%, 205px);
+  margin: 0 auto;
+  mix-blend-mode: multiply;
+}
+.redesign .rd-illustrated .rd-photo-card {
+  background: white;
+  border: 1px solid #dce9e4;
+  border-radius: 18px;
+  padding: 22px 20px 24px;
+}
+.redesign .rd-illustrated .rd-photo-card > div {
+  min-height: 0;
+  padding: 20px 0 0;
+}
+.redesign .rd-illustrated h3 {
+  padding-right: 40px;
+  font-size: clamp(20px, 1.6vw, 24px);
+}
+.redesign .rd-illustrated .rd-arrow {
+  top: 18px;
+  right: 0;
+  width: 34px;
+  height: 34px;
+}
+.rd-collection-steps .rd-service-art {
+  max-width: 100%;
+}
+.redesign .rd-collection-steps:has(.rd-service-art) li {
+  padding-inline: clamp(14px, 1.2vw, 20px);
+}
+.redesign .rd-collection-steps:has(.rd-service-art) h3 {
+  font-size: clamp(16px, 1.38vw, 21px);
+  letter-spacing: 0;
+}
+.redesign .rd-collection-steps:has(.rd-service-art) p {
+  font-size: 14px;
+}
+.redesign :is(#process, #flow, #delivery-flow, #service-area, #collection-flow) {
+  scroll-margin-top: 88px;
+}
+@media (max-width: 1160px) {
+  .redesign .rd-illustrated.rd-four {grid-template-columns: repeat(2, 1fr)}
+}
+@media (min-width: 511px) and (max-width: 1000px) {
+  .rd-collection-steps li {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    column-gap: 24px;
+    text-align: left;
+    align-content: center;
+    align-items: center;
+    justify-items: start;
+  }
+  .rd-collection-steps :is(.rd-collection-art, .rd-service-art) {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    margin-block: 0;
+  }
+  .rd-collection-number {margin-bottom: 10px}
+}
+@media (max-width: 760px) {
+  .redesign .rd-illustrated.rd-four {grid-template-columns: 1fr}
+  .rd-illustrated .rd-service-art {width: min(100%, 176px)}
+}
+@media (max-width: 510px) {
+  .redesign .rd-collection-steps:has(.rd-service-art) li {padding-inline: 24px}
+  .redesign .rd-collection-steps:has(.rd-service-art) h3 {font-size: 19px}
 }
