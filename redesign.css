@@ -130,7 +130,8 @@ body,.redesign,.redesign .rd-section:not(.rd-soft):not(.rd-form-section){backgro
 }
 .redesign .rd-topbar {background:var(--ink); color:white}
 .redesign .rd-hero {
-  min-height:clamp(530px,41vw,760px);
+  --rd-hero-height: clamp(530px, 41vw, 760px);
+  min-height: var(--rd-hero-height);
   background:linear-gradient(90deg,#07131ff5 0%,#071521ca 28%,#081a2455 61%,#10222a0d 95%),var(--hero-image) 50% 45%/cover;
 }
 .redesign.rd-home .rd-hero:before {pointer-events:none}
@@ -191,7 +192,7 @@ body,.redesign,.redesign .rd-section:not(.rd-soft):not(.rd-form-section){backgro
 }
 @media(max-width:760px) {
   .redesign .rd-hero {
-    min-height:555px;
+    --rd-hero-height: 555px;
     align-items:flex-end;
     background:linear-gradient(0deg,#061722fa 0%,#071823cb 39%,#07182311 86%),var(--hero-image) 48% center/cover;
   }
@@ -205,6 +206,35 @@ body,.redesign,.redesign .rd-section:not(.rd-soft):not(.rd-form-section){backgro
   .redesign .rd-contact-band {padding:40px 0}
 }
 
+
+/* Keep the subpage photo bands at half the home hero height. */
+.redesign.rd-sub .rd-hero {
+  min-height: calc(var(--rd-hero-height) / 2);
+  align-items: center;
+}
+@media (min-width: 761px) {
+  .redesign.rd-sub .rd-hero:has(~ #flow) { background-position: 50% 33%; }
+}
+.redesign.rd-sub .rd-hero-inner { padding: 18px 0 50px; }
+.redesign.rd-sub .rd-hero p { margin-top: 10px; }
+.redesign.rd-sub .rd-hero-actions { margin-top: 18px; }
+.redesign.rd-sub .rd-hero:after {
+  height: 82px;
+  bottom: -52px;
+  transform: rotate(-0.65deg);
+}
+@media (max-width: 760px) {
+  .redesign.rd-sub .rd-hero {
+    background-image: linear-gradient(0deg, #061722ed, #071823b8 55%, #07182338), var(--hero-image);
+  }
+  .redesign.rd-sub .rd-hero-actions { gap: 8px; }
+  .redesign.rd-sub .rd-hero .rd-button {
+    flex: 1;
+    max-width: 200px;
+    padding-inline: 6px;
+    gap: 4px;
+  }
+}
 
 /* Collection guide */
 .redesign .rd-materials,
