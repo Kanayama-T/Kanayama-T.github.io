@@ -23,6 +23,12 @@ for (const route of routes) {
   };
   vm.runInNewContext(source, { document, location: { pathname: route } }, { filename: 'site.js' });
   if (!app.innerHTML || app.innerHTML.includes('ページが見つかりません')) throw new Error(`Route missing: ${route}`);
+  // An extra closing div moves the rest of the page outside the shared layout.
+  const openingDivs = app.innerHTML.match(/<div\b/gi) ?? [];
+  const closingDivs = app.innerHTML.match(/<\/div>/gi) ?? [];
+  if (openingDivs.length !== closingDivs.length) {
+    throw new Error(`Unbalanced div tags: ${route}`);
+  }
   const html = template
     .replace('<div id="app"></div>', `<div id="app">${app.innerHTML}</div>`)
     .replace(/<title>[^<]*<\/title>/, `<title>${document.title}</title>`);
