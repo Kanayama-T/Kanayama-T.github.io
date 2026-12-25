@@ -76,7 +76,7 @@ const rdCollectionGuide = `
   </section>
   ${rdProcess('FLOW', '回収までの流れ', 'お問い合わせから回収まで、スムーズに対応します。', rdCollectionSteps, 'collection-flow')}`;
 
-const rdCollection = `<main id="main">${rdHero('収集運搬','廃棄物の発生現場から中間処理施設・最終処分場まで運搬します。','container-truck.jpeg',true)}${rdStrip('ITEMS','対象品目',[['燃え殻・木くず','紙くず・繊維くず'],['廃プラスチック','汚泥・廃油'],['がれき類・金属くず','ガラス陶磁器くずなど']])}${rdCollectionGuide}<section class="rd-section">${rdHeading('VEHICLE & CONTAINER','車両・コンテナ紹介','現場の条件に合わせて適切な車両やコンテナをご提案します。')}<div class="rd-wrap rd-vehicle-grid">${[['4tパッカー車','packer.jpeg'],['4tコンテナ車','container-truck.jpeg'],['8㎥コンテナ','container-8.jpg'],['3㎥BOX','box-3.png']].map(x=>`<div><img src="${rdA+x[1]}" alt="${x[0]}" loading="lazy"><h3>${x[0]}</h3></div>`).join('')}</div></section></main>`;
+const rdCollection = `<main id="main">${rdHero('収集運搬','廃棄物の発生現場から中間処理施設・最終処分場まで運搬します。','container-truck.jpeg',true)}${rdCollectionGuide}<section class="rd-section">${rdHeading('VEHICLE & CONTAINER','車両・コンテナ紹介','現場の条件に合わせて適切な車両やコンテナをご提案します。')}<div class="rd-wrap rd-vehicle-grid">${[['4tパッカー車','packer.jpeg'],['4tコンテナ車','container-truck.jpeg'],['8㎥コンテナ','container-8.jpg'],['3㎥BOX','box-3.png']].map(x=>`<div><img src="${rdA+x[1]}" alt="${x[0]}" loading="lazy"><h3>${x[0]}</h3></div>`).join('')}</div></section></main>`;
 const rdFleetNames = ['4tパッカー車 1台', '4tユニック車 1台', '4tコンテナ車 1台', '4tキャブオーバ 1台', '8tコンテナ車 1台', '3tコンテナ車 1台', '1㎥BOX', '2㎥BOX', '3㎥BOX', '4㎥コンテナ', '5㎥コンテナ', '8㎥コンテナ'];
 const rdFleetPhotos = {
   '4tパッカー車 1台': 'packer.jpeg',
