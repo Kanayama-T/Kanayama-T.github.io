@@ -108,6 +108,20 @@ body,.redesign,.redesign .rd-section:not(.rd-soft):not(.rd-form-section){backgro
 }
 .redesign .rd-highlight span{background:var(--brand);color:#fff;border-radius:var(--radius)}
 .redesign .rd-highlight{color:var(--ink)}
+@media (min-width: 651px) and (max-width: 850px) {
+  .redesign.rd-home .rd-strip-inner { grid-template-columns: 1fr; gap: 18px; }
+  .redesign.rd-home .rd-strip-title { border-right: 0; }
+}
+@media (min-width: 851px) {
+  .redesign.rd-home .rd-strip-inner {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+}
+.redesign.rd-home .rd-environment p {
+  max-width: 34em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
 .redesign .rd-strip-title h2{font-size:clamp(19px,1.62vw,26px)}
 .redesign .rd-photo-card p{font-weight:500;text-wrap:pretty}
 @media(max-width:760px){
