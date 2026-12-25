@@ -409,7 +409,7 @@ body,.redesign,.redesign .rd-section:not(.rd-soft):not(.rd-form-section){backgro
 .redesign .rd-collection-steps:has(.rd-service-art) p {
   font-size: 14px;
 }
-.redesign :is(#process, #flow, #delivery-flow, #service-area, #collection-flow) {
+.redesign :is(#services, #process, #flow, #delivery-flow, #service-area, #collection-flow) {
   scroll-margin-top: 88px;
 }
 @media (max-width: 1160px) {
