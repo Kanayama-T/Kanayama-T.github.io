@@ -53,17 +53,22 @@ if (rdPages[rdPath]) {
     });
     const calendar = document.getElementById('rd-calendar');
     if (calendar) {
+      const additionalClosures = {
+        '2026-12': [12, 30, 31],
+        '2027-1': [1, 2, 3, 4, 5, 16, 23]
+      };
       let offset = 0;
       const render = () => {
         const date = new Date(); date.setDate(1); date.setMonth(date.getMonth() + offset);
         const year = date.getFullYear(), month = date.getMonth(), start = date.getDay(), days = new Date(year, month + 1, 0).getDate();
+        const closedDays = additionalClosures[`${year}-${month + 1}`] ?? [];
         let cells = '日月火水木金土'.split('').map((day, index) => `<b class="${index === 0 ? 'sunday' : ''}">${day}</b>`).join('');
         for (let i = 0; i < start; i++) cells += '<i></i>';
         for (let day = 1; day <= days; day++) {
-          const closed = (start + day - 1) % 7 === 0;
-          cells += `<span${closed ? ' class="closed" title="定休日" aria-label="' + day + '日、定休日"' : ''}>${day}</span>`;
+          const closed = (start + day - 1) % 7 === 0 || closedDays.includes(day);
+          cells += `<span${closed ? ' class="closed" title="休業日" aria-label="' + day + '日、休業日"' : ''}>${day}</span>`;
         }
-        calendar.innerHTML = `<div class="rd-cal-top"><button type="button" aria-label="前の月" data-month="-1">‹</button><strong>${year}年${month + 1}月</strong><button type="button" aria-label="次の月" data-month="1">›</button></div><div class="rd-cal-grid">${cells}</div><small><span class="rd-cal-closed-key"></span>ピンク：定休日（日曜日）</small>`;
+        calendar.innerHTML = `<div class="rd-cal-top"><button type="button" aria-label="前の月" data-month="-1">‹</button><strong>${year}年${month + 1}月</strong><button type="button" aria-label="次の月" data-month="1">›</button></div><div class="rd-cal-grid">${cells}</div><small><span class="rd-cal-closed-key"></span>ピンク：休業日</small>`;
       };
       calendar.addEventListener('click', event => { const button = event.target.closest('[data-month]'); if (button) { offset += Number(button.dataset.month); render(); } });
       render();
