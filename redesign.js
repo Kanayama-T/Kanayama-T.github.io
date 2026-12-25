@@ -57,7 +57,6 @@ const rdNews = `<section class="rd-news">
   <article>
     <time datetime="2026-12-25">2026.12.25</time>
     <h3>ホームページをリニューアルしました</h3>
-    <p>回収できる品目や作業の流れを、イラストで分かりやすくご紹介しています。</p>
   </article>
 </section>`;
 
